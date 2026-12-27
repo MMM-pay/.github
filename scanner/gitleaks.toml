@@ -37,3 +37,16 @@ regexTarget = "secret"
 regexes = [
   '''^[A-Za-z0-9_]+=[0-9]{1,16}$''',
 ]
+
+# payflow-backend's API-key tests build a JWT signer from a fixture string that
+# names itself (test/api-keys.test.ts, added in #435). The generic rule reports
+# it because the assignment is called JWT_SECRET. It signs tokens only inside
+# that test file, against a fake RPC, and it is listed literally so every other
+# JWT secret still alerts. The string is in public history from 2026-11-24, so
+# the weekly org scan reports it on every run until it is allowlisted here.
+[[allowlists]]
+description = "The self-describing JWT fixture in payflow-backend's API-key tests"
+regexTarget = "secret"
+regexes = [
+  '''^api-key-test-jwt-secret-32-chars-min$''',
+]

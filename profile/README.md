@@ -10,7 +10,10 @@ capped, and can pause or cancel at any time. When a charge falls due, anyone
 can settle it, and nobody can take more than the mandate allows.
 
 **Try it:** [live demo on testnet](https://mmm-pay.github.io/payflow-frontend/) ·
-[documentation](https://mmm-pay.github.io/payflow-docs/)
+[documentation](https://mmm-pay.github.io/payflow-docs/) ·
+**verify it on-chain in one command:** `npm ci && npm run demo` in
+[payflow-frontend](https://github.com/MMM-pay/payflow-frontend#stellar-hacks-full-orbit-2026--start-here)
+(fresh testnet accounts, a full subscribe → charge → cancel → withdraw cycle, every transaction hash printed)
 
 | Repository | What it is |
 |---|---|
